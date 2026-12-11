@@ -2,7 +2,7 @@
 /**
  * Abilities API: WP_Abilities_Settings class.
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Abilities API
  * @since 7.2.0
  */
@@ -50,7 +50,7 @@ final class WP_Abilities_Settings {
 	/**
 	 * Options that `core/settings-update` cannot write, whatever name exposes them.
 	 *
-	 * The WordPress address, the site address and the administration email address are left to
+	 * The NotMattPress address, the site address and the administration email address are left to
 	 * Settings > General, which confirms a new administration email address before it is used.
 	 *
 	 * @since 7.3.0
@@ -140,7 +140,7 @@ final class WP_Abilities_Settings {
 			'core/settings-get',
 			array(
 				'label'                 => __( 'Get Settings' ),
-				'description'           => __( 'Returns WordPress settings as a flat map of setting name to value. By default returns all settings exposed to abilities, or optionally a subset filtered by settings group, by setting name, or both. A setting whose value does not match its schema is left out. Requires an authenticated user who can manage options.' ),
+				'description'           => __( 'Returns NotMattPress settings as a flat map of setting name to value. By default returns all settings exposed to abilities, or optionally a subset filtered by settings group, by setting name, or both. A setting whose value does not match its schema is left out. Requires an authenticated user who can manage options.' ),
 				'category'              => self::CATEGORY,
 				'input_schema'          => $this->get_settings_get_input_schema( $groups, array_map( 'strval', array_keys( $this->exposed_settings ) ) ),
 				'output_schema'         => $this->get_settings_output_schema( $this->exposed_settings, __( 'A map of setting name to its current value.' ) ),
@@ -181,7 +181,7 @@ final class WP_Abilities_Settings {
 			'core/settings-update',
 			array(
 				'label'                 => __( 'Update Settings' ),
-				'description'           => __( 'Updates WordPress settings and returns the saved values of the settings named in the call. A null value resets a setting to its default, or deletes its stored value when it has no default. A setting whose schema does not accept null cannot be reset. Read-only settings, such as the WordPress address and the administration email address, cannot be updated. Requires an authenticated user who can manage options, and who can also manage privacy options to set the privacy policy page.' ),
+				'description'           => __( 'Updates NotMattPress settings and returns the saved values of the settings named in the call. A null value resets a setting to its default, or deletes its stored value when it has no default. A setting whose schema does not accept null cannot be reset. Read-only settings, such as the NotMattPress address and the administration email address, cannot be updated. Requires an authenticated user who can manage options, and who can also manage privacy options to set the privacy policy page.' ),
 				'category'              => self::CATEGORY,
 				'input_schema'          => $this->get_settings_update_input_schema(),
 				'output_schema'         => $this->get_settings_output_schema( $this->writable_settings, __( 'A map of setting name to its value after the update.' ) ),
@@ -494,7 +494,7 @@ final class WP_Abilities_Settings {
 				continue;
 			}
 
-			// WordPress stores false as '', which the boolean schema rejects.
+			// NotMattPress stores false as '', which the boolean schema rejects.
 			if ( '' === $value && 'boolean' === $setting['schema']['type'] ) {
 				$value = false;
 			}
