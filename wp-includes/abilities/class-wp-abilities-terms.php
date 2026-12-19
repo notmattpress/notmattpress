@@ -2,7 +2,7 @@
 /**
  * Abilities API: WP_Abilities_Terms class.
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Abilities API
  * @since 7.3.0
  */
