@@ -2,7 +2,7 @@
 /**
  * Abilities API: WP_Abilities_Media class.
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Abilities API
  * @since 7.3.0
  */
@@ -926,7 +926,7 @@ final class WP_Abilities_Media {
 	 * @param WP_Post $post The post to render.
 	 */
 	private function set_up_post_context( WP_Post $post ): void {
-		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Temporarily sets the global post for rendering.
+		// phpcs:ignore NotMattPress.WP.GlobalVariablesOverride.Prohibited -- Temporarily sets the global post for rendering.
 		$GLOBALS['post'] = $post;
 		setup_postdata( $post );
 	}
@@ -968,7 +968,7 @@ final class WP_Abilities_Media {
 
 		try {
 			if ( $previous_post instanceof WP_Post ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores the previous global post context.
+				// phpcs:ignore NotMattPress.WP.GlobalVariablesOverride.Prohibited -- Restores the previous global post context.
 				$GLOBALS['post'] = $previous_post;
 				setup_postdata( $previous_post );
 			}
@@ -1133,7 +1133,7 @@ final class WP_Abilities_Media {
 				'source_url'    => array(
 					'type'        => array( 'string', 'null' ),
 					'format'      => 'uri',
-					'description' => __( 'The URL of the file, or null when WordPress has no URL for it.' ),
+					'description' => __( 'The URL of the file, or null when NotMattPress has no URL for it.' ),
 				),
 				'filename'      => array(
 					'type'        => 'string',

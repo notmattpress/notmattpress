@@ -1,6 +1,6 @@
 === Accessibility Statement ===
 
-Ipsum is built to be usable by as many people as possible, including people who use a keyboard, a screen reader, zoom or other assistive technology. It follows the WordPress accessibility-ready theme guidelines and aims for WCAG 2.2 Level AA. Accessibility is reviewed as part of the normal development work.
+Ipsum is built to be usable by as many people as possible, including people who use a keyboard, a screen reader, zoom or other assistive technology. It follows the NotMattPress accessibility-ready theme guidelines and aims for WCAG 2.2 Level AA. Accessibility is reviewed as part of the normal development work.
 
 == Quick Information ==
 
@@ -8,7 +8,7 @@ Accessibility audit completed: No
 
 == Testing Tools and Methodology ==
 
-Ipsum is tested against the [WordPress accessibility-ready theme guidelines](https://wpaccessibility.org/docs/accessibility-ready/theme-guidelines/), using the [accessibility theme unit test content](https://github.com/wpaccessibility/a11y-theme-unit-test).
+Ipsum is tested against the [NotMattPress accessibility-ready theme guidelines](https://wpaccessibility.org/docs/accessibility-ready/theme-guidelines/), using the [accessibility theme unit test content](https://github.com/wpaccessibility/a11y-theme-unit-test).
 
 Testing includes:
 
@@ -23,7 +23,7 @@ Testing includes:
 
 `.screen-reader-text`
 
-WordPress provides the styles for this class to block themes. Enter `screen-reader-text`, without the leading period, in a block's Advanced > Additional CSS class(es) field to hide the block visually while keeping it available to screen readers.
+NotMattPress provides the styles for this class to block themes. Enter `screen-reader-text`, without the leading period, in a block's Advanced > Additional CSS class(es) field to hide the block visually while keeping it available to screen readers.
 
 == Accessibility Features ==
 
@@ -38,8 +38,8 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 
 == Accessibility Help Contact ==
 
-For assistance with accessibility in WordPress and core themes, contact the accessibility team at [Make WordPress Accessibility](https://make.wordpress.org/accessibility).
+For assistance with accessibility in NotMattPress and core themes, contact the accessibility team at [Make NotMattPress Accessibility](https://make.notmatt.press/accessibility).
 
 == Where to Report Issues ==
 
-Please report accessibility issues in the [WordPress Core Ticket Tracker](https://core.trac.wordpress.org/newticket), under the Bundled Theme component with the accessibility focus.
+Please report accessibility issues in the [NotMattPress Core Ticket Tracker](https://core.trac.notmatt.press/newticket), under the Bundled Theme component with the accessibility focus.

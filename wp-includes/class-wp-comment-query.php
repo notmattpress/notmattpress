@@ -2,7 +2,7 @@
 /**
  * Comment API: WP_Comment_Query class
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Comments
  * @since 4.4.0
  */
@@ -367,7 +367,7 @@ class WP_Comment_Query {
 	}
 
 	/**
-	 * Sets up the WordPress query for retrieving comments.
+	 * Sets up the NotMattPress query for retrieving comments.
 	 *
 	 * @since 3.1.0
 	 * @since 4.1.0 Introduced 'comment__in', 'comment__not_in', 'post_author__in',
@@ -395,7 +395,7 @@ class WP_Comment_Query {
 	 *
 	 * @since 4.2.0
 	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
+	 * @global wpdb $wpdb NotMattPress database abstraction object.
 	 *
 	 * @return int|int[]|WP_Comment[] List of comments or number of found comments if `$count` argument is true.
 	 * @phpstan-return array<int, WP_Comment>|non-negative-int[]|non-negative-int
@@ -429,7 +429,7 @@ class WP_Comment_Query {
 		/**
 		 * Filters the comments data before the query takes place.
 		 *
-		 * Return a non-null value to bypass WordPress' default comment queries.
+		 * Return a non-null value to bypass NotMattPress' default comment queries.
 		 *
 		 * The expected return type from this filter depends on the value passed
 		 * in the request query vars:
@@ -573,7 +573,7 @@ class WP_Comment_Query {
 	 * @since 7.2.0 Excludes the 'reaction' comment type, unless 'all' or the 'reaction' types are requested.
 	 * @since 7.3.0 The default-excluded comment types are filterable via {@see 'default_excluded_comment_types'}.
 	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
+	 * @global wpdb $wpdb NotMattPress database abstraction object.
 	 *
 	 * @return int|array A single count of comment IDs if a count query. An array of comment IDs if a full query.
 	 * @phpstan-return non-negative-int|list<non-negative-int>
@@ -916,7 +916,7 @@ class WP_Comment_Query {
 				// $field_value may be an array.
 				$esses = array_fill( 0, count( (array) $field_value ), '%s' );
 
-				// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				// phpcs:ignore NotMattPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				$this->sql_clauses['where'][ $field_name ] = $wpdb->prepare( " {$wpdb->posts}.{$field_name} IN (" . implode( ',', $esses ) . ')', $field_value );
 			}
 		}
@@ -939,7 +939,7 @@ class WP_Comment_Query {
 
 				$esses = array_fill( 0, count( $q_values ), '%s' );
 
-				// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				// phpcs:ignore NotMattPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				$this->sql_clauses['where'][ $field_name ] = $wpdb->prepare( " {$wpdb->posts}.{$field_name} IN (" . implode( ',', $esses ) . ')', $q_values );
 			}
 		}
@@ -1046,7 +1046,7 @@ class WP_Comment_Query {
 		$this->sql_clauses['orderby'] = $orderby;
 		$this->sql_clauses['limits']  = $limits;
 
-		// Beginning of the string is on a new line to prevent leading whitespace. See https://core.trac.wordpress.org/ticket/56841.
+		// Beginning of the string is on a new line to prevent leading whitespace. See https://core.trac.notmatt.press/ticket/56841.
 		$this->request =
 			"{$this->sql_clauses['select']}
 			 {$this->sql_clauses['from']}
@@ -1069,7 +1069,7 @@ class WP_Comment_Query {
 	 *
 	 * @since 4.6.0
 	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
+	 * @global wpdb $wpdb NotMattPress database abstraction object.
 	 */
 	private function set_found_comments() {
 		global $wpdb;
@@ -1225,7 +1225,7 @@ class WP_Comment_Query {
 	 *
 	 * @since 3.1.0
 	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
+	 * @global wpdb $wpdb NotMattPress database abstraction object.
 	 *
 	 * @param string   $search  Search string.
 	 * @param string[] $columns Array of columns to search.
@@ -1249,7 +1249,7 @@ class WP_Comment_Query {
 	 *
 	 * @since 4.2.0
 	 *
-	 * @global wpdb $wpdb WordPress database abstraction object.
+	 * @global wpdb $wpdb NotMattPress database abstraction object.
 	 *
 	 * @param string $orderby Alias for the field to order by.
 	 * @return string|false Value to used in the ORDER clause. False otherwise.

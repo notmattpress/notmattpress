@@ -1,8 +1,8 @@
 <?php
 /**
- * Facilitates adding of the WordPress editor as used on the Write and Edit screens.
+ * Facilitates adding of the NotMattPress editor as used on the Write and Edit screens.
  *
- * @package WordPress
+ * @package NotMattPress
  * @since 3.3.0
  *
  * Private, not included by default. See wp_editor() in wp-includes/general-template.php.
@@ -145,7 +145,7 @@ final class _WP_Editors {
 	 *
 	 * @since 3.3.0
 	 *
-	 * @global WP_Screen $current_screen WordPress current screen object.
+	 * @global WP_Screen $current_screen NotMattPress current screen object.
 	 *
 	 * @param string $content   Initial content for the editor.
 	 * @param string $editor_id HTML ID for the textarea and TinyMCE and Quicktags instances.
@@ -445,7 +445,7 @@ final class _WP_Editors {
 					 * Filters the list of default TinyMCE plugins.
 					 *
 					 * The filter specifies which of the default plugins included
-					 * in WordPress should be added to the TinyMCE instance.
+					 * in NotMattPress should be added to the TinyMCE instance.
 					 *
 					 * @since 3.3.0
 					 * @since 5.3.0 The `$editor_id` parameter was added.
@@ -1382,7 +1382,7 @@ final class _WP_Editors {
 				'Table'                                => _x( 'Table', 'TinyMCE menu' ),
 				'Format'                               => _x( 'Format', 'TinyMCE menu' ),
 
-				// WordPress strings.
+				// NotMattPress strings.
 				'Toolbar Toggle'                       => array( __( 'Extended Toolbar' ), 'accessZ' ),
 				'Insert Read More tag'                 => array( __( 'Insert Read More tag' ), 'accessT' ),
 				'Insert Page Break tag'                => array( __( 'Insert Page Break tag' ), 'accessP' ),
