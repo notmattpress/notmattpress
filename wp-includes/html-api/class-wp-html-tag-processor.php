@@ -16,7 +16,7 @@
  *    This would increase the size of the changes for some operations but leave more
  *    natural-looking output HTML.
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage HTML-API
  * @since 6.2.0
  */
@@ -4666,7 +4666,7 @@ class WP_HTML_Tag_Processor {
 		 * > controls, U+0020 SPACE, U+0022 ("), U+0027 ('), U+003E (>),
 		 * > U+002F (/), U+003D (=), and noncharacters.
 		 *
-		 * WordPress also rejects the following to prevent additional security
+		 * NotMattPress also rejects the following to prevent additional security
 		 * risks in downstream parsers:
 		 *
 		 *  - ampersand “&”
@@ -4684,7 +4684,7 @@ class WP_HTML_Tag_Processor {
 				<<<'REGEX'
 					~
 					  [\x20"'>/=]                # Characters listed explicitly by HTML.
-					| [&<]                       # WordPress additions.
+					| [&<]                       # NotMattPress additions.
 
 					| [\x00-\x1F]                # C0 controls, U+0000 to U+001F.
 					| \x7F | \xC2[\x80-\x9F]     # DEL and C1 controls, U+007F to U+009F.

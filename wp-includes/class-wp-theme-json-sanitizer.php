@@ -2,7 +2,7 @@
 /**
  * WP_Theme_JSON_Sanitizer class
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Theme
  * @since 7.3.0
  */

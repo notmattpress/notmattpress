@@ -1,8 +1,8 @@
 <?php
 /**
- * WordPress Comment Administration API.
+ * NotMattPress Comment Administration API.
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Administration
  * @since 2.3.0
  */
@@ -16,7 +16,7 @@
  * @since 2.0.0
  * @since 4.4.0 Added the `$timezone` parameter.
  *
- * @global wpdb $wpdb WordPress database abstraction object.
+ * @global wpdb $wpdb NotMattPress database abstraction object.
  *
  * @param string $comment_author Author of the comment.
  * @param string $comment_date   Date of the comment.
@@ -362,7 +362,7 @@ function get_comment_to_edit( $id ) {
  * @since 7.3.0 The excluded comment types are derived from the
  *              {@see 'default_excluded_comment_types'} filter.
  *
- * @global wpdb $wpdb WordPress database abstraction object.
+ * @global wpdb $wpdb NotMattPress database abstraction object.
  *
  * @param int|int[] $post_id Either a single Post ID or an array of Post IDs
  * @return int|int[] Either a single Posts pending comments as an int or an array of ints keyed on the Post IDs
@@ -382,7 +382,7 @@ function get_pending_comments_num( $post_id ) {
 
 	$type_not_in = wp_get_excluded_comment_types_where_clause();
 
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $post_id_in holds integers and $type_not_in is prepared.
+	// phpcs:ignore NotMattPress.DB.PreparedSQL.InterpolatedNotPrepared -- $post_id_in holds integers and $type_not_in is prepared.
 	$pending = $wpdb->get_results( "SELECT comment_post_ID, COUNT(comment_ID) as num_comments FROM $wpdb->comments WHERE comment_post_ID IN ( $post_id_in ) AND comment_approved = '0'$type_not_in GROUP BY comment_post_ID", ARRAY_A );
 
 	if ( $single ) {

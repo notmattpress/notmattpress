@@ -2,7 +2,7 @@
 /**
  * Comment API: WP_Comment_Type class
  *
- * @package WordPress
+ * @package NotMattPress
  * @subpackage Comments
  * @since 7.3.0
  */
